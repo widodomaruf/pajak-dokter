@@ -207,6 +207,10 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   .tabs button{min-height:44px}
   .nav .wrap{gap:12px}
 }
+@media (max-width:560px){
+  .brand .bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav ul{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent);padding-right:28px}
+}
 @media (max-width:420px){
   .tbl{font-size:.88rem}
   .tbl th,.tbl td{padding:12px}
@@ -245,7 +249,7 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
 
 <header class="nav">
   <div class="wrap">
-    <div class="brand"><span class="dot"><svg class="i"><use href="#i-stetho"/></svg></span>Pajak Dokter</div>
+    <div class="brand"><span class="dot"><svg class="i"><use href="#i-stetho"/></svg></span><span class="bt">Pajak Dokter</span></div>
     <nav aria-label="Bagian">
       <ul>
         <li><a href="#dasar">Dasar</a></li>
@@ -397,6 +401,7 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
       <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(48%,380px);min-width:92px;background:#8A97C7;color:var(--navy)">15%</div><div class="rng">sampai Rp250 juta</div></div></div>
       <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(62%,500px);min-width:92px;background:#5A679E;color:#fff">25%</div><div class="rng">sampai Rp500 juta</div></div></div>
       <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(76%,620px);min-width:92px;background:#212C5F;color:#fff">30%</div><div class="rng">sampai Rp5 miliar</div></div></div>
+      <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(90%,720px);min-width:92px;background:#10173D;color:#fff">35%</div><div class="rng">di atas Rp5 miliar</div></div></div>
     </div>
   </div>
 </section>
