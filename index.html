@@ -221,6 +221,17 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   .worked div{padding:10px 14px;gap:10px}
   .formula{padding:16px 18px}
 }
+
+/* scroll: progress, reveal, active section, subtle hero motion (transform/opacity only) */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.nav.scrolled{box-shadow:0 6px 18px rgba(16,23,61,.25)}
+.nav nav a{position:relative}
+.nav nav a[aria-current="true"]{color:var(--yellow)}
+html.js .rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.hero svg{will-change:transform}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -251,6 +262,7 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   </defs>
 </svg>
 
+<div class="progress" aria-hidden="true"><i></i></div>
 <header class="nav">
   <div class="wrap">
     <div class="brand"><span class="dot"><svg class="i"><use href="#i-stetho"/></svg></span>Pajak Dokter</div>
@@ -827,6 +839,46 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   navEl.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&navEl.classList.contains("open")){setMenu(false);mb.focus()}});
   window.matchMedia("(min-width:821px)").addEventListener("change",function(m){if(m.matches)setMenu(false)});
+
+
+  // scroll: progress bar, reveal once, active section, nav shadow, hero drift
+  document.documentElement.classList.add("js");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar=document.querySelector(".progress i"),navBar=document.querySelector(".nav");
+  var heroSvg=document.querySelector(".hero svg");
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.setProperty("--p",h>0?(y/h).toFixed(4):0);
+    navBar.classList.toggle("scrolled",y>8);
+    if(heroSvg&&!reduce&&y<800)heroSvg.style.transform="translate3d(0,"+(y*0.08).toFixed(1)+"px,0)";
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  var revealEls=document.querySelectorAll("section .wrap > h2, section .wrap > .eyebrow, section .card, section .callout, section .scroll, section .formula, section .step");
+  revealEls.forEach(function(el){el.classList.add("rv")});
+  if(reduce||!("IntersectionObserver" in window)){revealEls.forEach(function(el){el.classList.add("in")})}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+    },{rootMargin:"0px 0px -10% 0px",threshold:0.12});
+    revealEls.forEach(function(el){io.observe(el)});
+  }
+
+  var links=document.querySelectorAll('.nav nav a[href^="#"]');
+  var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+  if("IntersectionObserver" in window){
+    var so=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        links.forEach(function(a){a.removeAttribute("aria-current")});
+        var a=map[en.target.id];if(a)a.setAttribute("aria-current","true");
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    Object.keys(map).forEach(function(id){var t=document.getElementById(id);if(t)so.observe(t)});
+  }
 
   // remembered checklist, light per-viewer convenience only
   var boxes=document.querySelectorAll("#todo input"),KEY="pajak-dokter-langkah";
