@@ -39,6 +39,10 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .nav{position:sticky;top:0;z-index:20;background:rgba(33,44,95,.97);color:#fff}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
 .nav nav{min-width:0;flex:1}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:0;border-radius:10px;color:#fff;font-size:26px;cursor:pointer}
+.menu-btn:hover{background:rgba(255,255,255,.14)}
+.menu-btn:focus-visible{outline:2px solid var(--yellow)}
+.menu-btn svg{stroke-width:2.2}
 .brand{flex:none}
 .brand{font-family:var(--display);font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-size:18px}
@@ -203,13 +207,13 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   section{padding:52px 0}
   .tier{grid-template-columns:1fr}
   .inputs{grid-template-columns:1fr}
-  .nav a{padding:13px 12px}
+  .menu-btn{display:grid}
+  .nav nav{flex:none}
+  .nav ul{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px 12px 16px;background:#212C5F;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 12px 24px rgba(16,23,61,.35);max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow-y:auto}
+  .nav.open ul{display:flex}
+  .nav a{padding:14px 12px;font-size:1rem}
   .tabs button{min-height:44px}
   .nav .wrap{gap:12px}
-}
-@media (max-width:560px){
-  .brand .bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .nav ul{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent);padding-right:28px}
 }
 @media (max-width:420px){
   .tbl{font-size:.88rem}
@@ -249,9 +253,10 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
 
 <header class="nav">
   <div class="wrap">
-    <div class="brand"><span class="dot"><svg class="i"><use href="#i-stetho"/></svg></span><span class="bt">Pajak Dokter</span></div>
+    <div class="brand"><span class="dot"><svg class="i"><use href="#i-stetho"/></svg></span>Pajak Dokter</div>
+    <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
     <nav aria-label="Bagian">
-      <ul>
+      <ul id="menu">
         <li><a href="#dasar">Dasar</a></li>
         <li><a href="#masalah">Masalah</a></li>
         <li><a href="#status">Status</a></li>
@@ -813,6 +818,15 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   }
   sIds.forEach(function(x){x.addEventListener("input",renderS);x.addEventListener("change",renderS)});
   renderS();
+
+
+  // menu HP: tombol tiga garis membuka dropdown
+  var navEl=document.querySelector(".nav"),mb=navEl.querySelector(".menu-btn");
+  function setMenu(o){navEl.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Tutup menu":"Buka menu")}
+  mb.addEventListener("click",function(){setMenu(!navEl.classList.contains("open"))});
+  navEl.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&navEl.classList.contains("open")){setMenu(false);mb.focus()}});
+  window.matchMedia("(min-width:821px)").addEventListener("change",function(m){if(m.matches)setMenu(false)});
 
   // remembered checklist, light per-viewer convenience only
   var boxes=document.querySelectorAll("#todo input"),KEY="pajak-dokter-langkah";
