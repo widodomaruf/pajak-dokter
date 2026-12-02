@@ -226,7 +226,15 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
 section{scroll-margin-top:56px}
 @media (min-width:1024px){
   html{scroll-snap-type:y proximity}
-  section,.hero{scroll-snap-align:start;min-height:100vh;min-height:100dvh}
+  section,.hero{scroll-snap-align:start}
+  section{padding:clamp(40px,7vh,88px) 0}
+  .hero .wrap{padding-top:clamp(32px,6vh,64px);padding-bottom:clamp(32px,6vh,64px)}
+  h2{font-size:clamp(1.5rem,min(3.4vw,4.6vh),2.4rem)}
+  .sub{margin-bottom:clamp(16px,3vh,28px)}
+}
+@media (min-width:1024px) and (min-height:720px){
+  section.fit{min-height:100dvh;display:flex;align-items:center}
+  section.fit>.wrap{width:100%}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* scroll: progress, reveal, active section, subtle hero motion (transform/opacity only) */
@@ -347,7 +355,7 @@ html.js .rv.in{opacity:1;transform:none}
 </div>
 
 <!-- 2 + 3 Dasar -->
-<section id="dasar">
+<section id="dasar" class="fit">
   <div class="wrap">
     <span class="eyebrow"><b>1</b>Dasar</span>
     <h2>Semua tambahan penghasilan adalah objek pajak</h2>
@@ -694,7 +702,7 @@ html.js .rv.in{opacity:1;transform:none}
 </section>
 
 <!-- Tanya jawab -->
-<section id="faq">
+<section id="faq" class="fit">
   <div class="wrap faq">
     <span class="eyebrow"><b>7</b>Tanya jawab</span>
     <h2>Pertanyaan yang sering muncul dari dokter</h2>
@@ -709,7 +717,7 @@ html.js .rv.in{opacity:1;transform:none}
 </section>
 
 <!-- 16 Kontribusi -->
-<section id="langkah" class="closing">
+<section id="langkah" class="closing fit">
   <div class="wrap">
     <span class="eyebrow" style="color:#C9D1EE"><b>8</b>Langkah</span>
     <h2>Minggu ini, tiga langkah yang bisa Anda lakukan</h2>
