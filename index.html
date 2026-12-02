@@ -223,9 +223,11 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
 }
 
 /* scroll snap: proximity, not mandatory, so long sections stay scrollable */
-html{scroll-snap-type:y proximity}
-section,.hero{scroll-snap-align:start}
 section{scroll-margin-top:56px}
+@media (min-width:1024px){
+  html{scroll-snap-type:y mandatory}
+  section,.hero{scroll-snap-align:start;min-height:100vh;min-height:100dvh}
+}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* scroll: progress, reveal, active section, subtle hero motion (transform/opacity only) */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:transparent;pointer-events:none}
