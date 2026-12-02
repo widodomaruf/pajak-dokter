@@ -1,0 +1,24 @@
+{
+  "name": "pajak-dokter",
+  "version": "1.0.0",
+  "description": "Cicil Pajak Dokter - Tax Calculator for Indonesian Doctors",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/widodomaruf/pajak-dokter.git"
+  },
+  "keywords": ["pajak", "dokter", "tax", "calculator", "indonesia"],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/widodomaruf/pajak-dokter/issues"
+  },
+  "homepage": "https://github.com/widodomaruf/pajak-dokter#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
