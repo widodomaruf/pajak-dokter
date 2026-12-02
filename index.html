@@ -38,9 +38,11 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(33,44,95,.97);color:#fff}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.nav nav{min-width:0;flex:1}
+.brand{flex:none}
 .brand{font-family:var(--display);font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .brand .dot{width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-size:18px}
-.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;-webkit-overflow-scrolling:touch}
 .nav a{display:block;color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;font-size:.85rem;padding:8px 12px;border-radius:8px;white-space:nowrap}
 .nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14);outline:2px solid var(--yellow);outline-offset:0}
 
@@ -201,6 +203,15 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   section{padding:52px 0}
   .tier{grid-template-columns:1fr}
   .inputs{grid-template-columns:1fr}
+  .nav a{padding:13px 12px}
+  .tabs button{min-height:44px}
+  .nav .wrap{gap:12px}
+}
+@media (max-width:420px){
+  .tbl{font-size:.88rem}
+  .tbl th,.tbl td{padding:12px}
+  .worked div{padding:10px 14px;gap:10px}
+  .formula{padding:16px 18px}
 }
 </style>
 </head>
