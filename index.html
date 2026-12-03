@@ -268,6 +268,14 @@ html.js .tier:nth-child(5){transition-delay:.32s}
 .fin td:last-child{text-align:right}
 input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid #C7CEE8;width:100%;background:#fff;color:var(--ink)}
 .print-only{display:none}
+input.num{font:inherit;text-align:right;width:11.5em;max-width:100%;padding:6px 10px;border-radius:8px;border:1.5px solid #C7CEE8;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.tbl input.num{width:100%;min-width:9em}
+#contoh .tbl th:nth-child(n+2),#contoh .tbl td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.ghost{font:inherit;font-family:var(--display);font-weight:700;color:var(--navy);background:#fff;border:2px solid #C7CEE8;border-radius:12px;padding:10px 16px;cursor:pointer}
+.ghost:hover{border-color:var(--navy)}
+.ghost:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (max-width:820px){.fin td:last-child{white-space:normal}.fin tr td:first-child{padding-right:10px}input.num{width:9.5em}}
 @media print{
   @page{size:A4;margin:14mm}
   html[class*="print-"] body>:not(main),html[class*="print-"] main>:not(#contoh){display:none!important}
@@ -281,7 +289,7 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
   html[class*="print-"] .fin{box-shadow:none!important;border:1px solid #C7CEE8;break-inside:avoid}
   html[class*="print-"] .scroll{box-shadow:none!important;overflow:visible!important}
   html[class*="print-"] .tbl{min-width:0!important}
-  html[class*="print-"] .fin td{padding:3px 0!important;font-size:.8rem}
+  html[class*="print-"] .fin td{padding:2px 0!important;font-size:.78rem}
   html[class*="print-"] .fin h3{font-size:1rem;margin:0}
   html[class*="print-"] .fin table{margin-top:4px}
   html[class*="print-"] .fin tr.grp td{padding-top:8px!important}
@@ -289,6 +297,8 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
   html[class*="print-"] .fin-head{margin-top:0!important}
   html[class*="print-"] .tbl td,html[class*="print-"] .tbl th{padding:8px 14px!important}
   html[class*="print-"] .callout{margin-top:12px!important;padding:12px 16px!important}
+  html[class*="print-"] input.num{border:0!important;background:none!important;padding:0!important;box-shadow:none!important;outline:0!important;width:100%!important;min-width:0!important;color:inherit;font-weight:inherit}
+  html[class*="print-"] #o-warn[hidden]{display:none!important}
   html[class*="print-"] *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -767,10 +777,14 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
   <div class="wrap">
     <span class="eyebrow no-print"><b>+</b>Lampiran</span>
     <h2 class="no-print">Contoh laporan keuangan praktik dokter</h2>
-    <p class="sub no-print">Ilustrasi praktik mandiri dengan omzet Rp400.000.000 setahun. Formatnya mengikuti SAK EMKM (laba rugi dan posisi keuangan). Angka contoh, bukan data nyata. Isi judul dan nama dokter, lalu cetak laporan keuangan dan catatan NPPN sebagai PDF terpisah.</p>
+    <p class="sub no-print">Ilustrasi praktik mandiri dengan omzet Rp400.000.000 setahun. Formatnya mengikuti SAK EMKM (laba rugi dan posisi keuangan). Angka di bawah adalah contoh dan bisa Anda ubah. Isi judul dan nama dokter, lalu cetak laporan keuangan dan catatan NPPN sebagai PDF terpisah.</p>
     <div class="inputs no-print" style="margin-top:20px">
       <div class="field"><label for="finJudul">Judul laporan</label><input id="finJudul" type="text" value="Neraca dan Laba Rugi" autocomplete="off"></div>
       <div class="field"><label for="finNama">Nama dokter</label><input id="finNama" type="text" placeholder="dr. Nama Lengkap, Sp.xx" autocomplete="name"></div>
+    </div>
+    <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+      <button type="button" class="ghost" id="finContoh">Pakai angka contoh</button>
+      <button type="button" class="ghost" id="finKosong">Kosongkan angka</button>
     </div>
     <button type="button" class="cta no-print" id="finCetak" style="border:0;cursor:pointer;font-size:1rem">Cetak laporan keuangan (PDF)<svg class="i"><use href="#i-doc"/></svg></button>
     <div class="fin-block">
@@ -778,14 +792,15 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
     <div class="fin2">
       <div class="fin">
         <h3>Laba rugi</h3>
-        <table><tr><td>Pendapatan jasa praktik</td><td>400.000.000</td></tr><tr class="grp"><td>Biaya</td><td></td></tr><tr><td>Sewa tempat</td><td>60.000.000</td></tr><tr><td>Gaji asisten</td><td>48.000.000</td></tr><tr><td>Bahan habis pakai</td><td>40.000.000</td></tr><tr><td>Listrik dan internet</td><td>12.000.000</td></tr><tr><td>Penyusutan alat</td><td>20.000.000</td></tr><tr><td>Biaya lain-lain</td><td>10.000.000</td></tr><tr class="sub"><td>Total biaya</td><td>190.000.000</td></tr><tr class="tot"><td>Laba bersih praktik</td><td>210.000.000</td></tr></table>
+        <table><tr><td>Pendapatan jasa praktik</td><td><input class="num" data-k="jasa" inputmode="numeric" autocomplete="off" aria-label="Pendapatan jasa praktik"></td></tr><tr class="grp"><td>Biaya</td><td></td></tr><tr><td>Sewa tempat</td><td><input class="num" data-k="sewa" inputmode="numeric" autocomplete="off" aria-label="Sewa tempat"></td></tr><tr><td>Gaji asisten</td><td><input class="num" data-k="gaji" inputmode="numeric" autocomplete="off" aria-label="Gaji asisten"></td></tr><tr><td>Bahan habis pakai</td><td><input class="num" data-k="bahan" inputmode="numeric" autocomplete="off" aria-label="Bahan habis pakai"></td></tr><tr><td>Listrik dan internet</td><td><input class="num" data-k="listrik" inputmode="numeric" autocomplete="off" aria-label="Listrik dan internet"></td></tr><tr><td>Penyusutan alat</td><td><input class="num" data-k="susut" inputmode="numeric" autocomplete="off" aria-label="Penyusutan alat"></td></tr><tr><td>Biaya lain-lain</td><td><input class="num" data-k="lain" inputmode="numeric" autocomplete="off" aria-label="Biaya lain-lain"></td></tr><tr class="sub"><td>Total biaya</td><td><span id="o-biaya"></span></td></tr><tr class="tot"><td>Laba bersih praktik</td><td><span id="o-laba"></span></td></tr></table>
       </div>
       <div class="fin">
         <h3>Neraca, per 31 Desember</h3>
-        <table><tr class="grp"><td>Aset</td><td></td></tr><tr><td>Kas dan bank</td><td>180.000.000</td></tr><tr><td>Piutang jasa</td><td>20.000.000</td></tr><tr><td>Peralatan (harga perolehan 140.000.000, akumulasi penyusutan 40.000.000)</td><td>100.000.000</td></tr><tr class="tot"><td>Total aset</td><td>300.000.000</td></tr><tr class="grp"><td>Liabilitas</td><td></td></tr><tr><td>Utang usaha</td><td>15.000.000</td></tr><tr><td>Utang pajak</td><td>10.000.000</td></tr><tr class="sub"><td>Total liabilitas</td><td>25.000.000</td></tr><tr class="grp"><td>Ekuitas</td><td></td></tr><tr><td>Modal pemilik awal tahun</td><td>120.000.000</td></tr><tr><td>Laba bersih tahun ini</td><td>210.000.000</td></tr><tr><td>Pengambilan pribadi</td><td>(55.000.000)</td></tr><tr class="sub"><td>Total ekuitas</td><td>275.000.000</td></tr><tr class="tot"><td>Total liabilitas dan ekuitas</td><td>300.000.000</td></tr></table>
+        <table><tr class="grp"><td>Aset</td><td></td></tr><tr><td>Kas dan bank</td><td><input class="num" data-k="kas" inputmode="numeric" autocomplete="off" aria-label="Kas dan bank"></td></tr><tr><td>Piutang jasa</td><td><input class="num" data-k="piutang" inputmode="numeric" autocomplete="off" aria-label="Piutang jasa"></td></tr><tr><td>Peralatan, harga perolehan</td><td><input class="num" data-k="perolehan" inputmode="numeric" autocomplete="off" aria-label="Peralatan harga perolehan"></td></tr><tr><td>Akumulasi penyusutan (dikurangkan)</td><td><input class="num" data-k="akum" inputmode="numeric" autocomplete="off" aria-label="Akumulasi penyusutan"></td></tr><tr class="sub"><td>Peralatan neto</td><td><span id="o-alat"></span></td></tr><tr class="tot"><td>Total aset</td><td><span id="o-aset"></span></td></tr><tr class="grp"><td>Liabilitas</td><td></td></tr><tr><td>Utang usaha</td><td><input class="num" data-k="uusaha" inputmode="numeric" autocomplete="off" aria-label="Utang usaha"></td></tr><tr><td>Utang pajak</td><td><input class="num" data-k="upajak" inputmode="numeric" autocomplete="off" aria-label="Utang pajak"></td></tr><tr class="sub"><td>Total liabilitas</td><td><span id="o-liab"></span></td></tr><tr class="grp"><td>Ekuitas</td><td></td></tr><tr><td>Modal pemilik awal tahun</td><td><input class="num" data-k="modal" inputmode="numeric" autocomplete="off" aria-label="Modal pemilik awal tahun"></td></tr><tr><td>Laba bersih tahun ini (dari laba rugi)</td><td><span id="o-laba2"></span></td></tr><tr><td>Pengambilan pribadi (dikurangkan)</td><td><input class="num" data-k="prive" inputmode="numeric" autocomplete="off" aria-label="Pengambilan pribadi"></td></tr><tr class="sub"><td>Total ekuitas</td><td><span id="o-ek"></span></td></tr><tr class="tot"><td>Total liabilitas dan ekuitas</td><td><span id="o-le"></span></td></tr></table>
       </div>
     </div>
-    <div class="callout no-print" style="margin-top:24px"><svg class="i"><use href="#i-bulb"/></svg><p>Dengan pembukuan, laba praktik Rp210.000.000. Dengan norma 50%, penghasilan neto Rp200.000.000 (50% dari Rp400.000.000). Selisihnya kecil di contoh ini. Pembukuan lebih menguntungkan jika biaya praktik di atas 50% dari omzet.</p></div>
+    <div class="callout no-print" style="margin-top:24px" aria-live="polite"><svg class="i"><use href="#i-bulb"/></svg><p id="o-call"></p></div>
+    <p class="note" id="o-warn" role="status" style="margin-top:12px;color:var(--bad);font-weight:700" hidden></p>
     <p class="note" style="margin-top:14px">Laba rugi ini hanya praktik mandiri. Gaji dan jasa dari RS dilaporkan terpisah di SPT Tahunan. Neraca disusun dengan asumsi sederhana: tanpa pinjaman bank dan tanpa persediaan obat besar.</p>
 
     </div>
@@ -793,10 +808,10 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
     <div class="nppn-block">
     <h2 class="no-print" style="margin-top:56px">Jika memakai NPPN: catatan bulanan</h2>
     <div class="fin-head print-only"><h2>Catatan Penghasilan Bruto (NPPN)</h2><p id="nppnDoc">Praktik dokter: dr. ____________________</p><p class="note">Periode 1 Januari sampai 31 Desember. Dalam rupiah.</p></div>
-    <p class="sub no-print">Dengan norma, Anda tidak perlu laporan keuangan penuh. Anda tetap mencatat penghasilan bruto praktik tiap bulan dan menyimpan buktinya, seperti kuitansi dan rekening koran. Contoh buku catatan sederhana, dalam rupiah:</p>
+    <p class="sub no-print">Dengan norma, Anda tidak perlu laporan keuangan penuh. Anda tetap mencatat penghasilan bruto praktik tiap bulan dan menyimpan buktinya, seperti kuitansi dan rekening koran. Contoh buku catatan sederhana, dalam rupiah. Ubah angka bruto sesuai praktik Anda:</p>
     <div class="scroll"><table class="tbl" style="min-width:480px">
       <thead><tr><th>Bulan</th><th>Penghasilan bruto</th><th>Neto (50%)</th><th>Bruto kumulatif</th></tr></thead>
-      <tbody><tr><td>Januari</td><td>30.000.000</td><td>15.000.000</td><td>30.000.000</td></tr><tr><td>Februari</td><td>32.000.000</td><td>16.000.000</td><td>62.000.000</td></tr><tr><td>Maret</td><td>35.000.000</td><td>17.500.000</td><td>97.000.000</td></tr><tr><td>April</td><td>33.000.000</td><td>16.500.000</td><td>130.000.000</td></tr><tr><td>Mei</td><td>34.000.000</td><td>17.000.000</td><td>164.000.000</td></tr><tr><td>Juni</td><td>36.000.000</td><td>18.000.000</td><td>200.000.000</td></tr><tr><td>Juli</td><td>31.000.000</td><td>15.500.000</td><td>231.000.000</td></tr><tr><td>Agustus</td><td>30.000.000</td><td>15.000.000</td><td>261.000.000</td></tr><tr><td>September</td><td>33.000.000</td><td>16.500.000</td><td>294.000.000</td></tr><tr><td>Oktober</td><td>35.000.000</td><td>17.500.000</td><td>329.000.000</td></tr><tr><td>November</td><td>34.000.000</td><td>17.000.000</td><td>363.000.000</td></tr><tr><td>Desember</td><td>37.000.000</td><td>18.500.000</td><td>400.000.000</td></tr><tr class="hl"><td>Setahun</td><td>400.000.000</td><td>200.000.000</td><td></td></tr></tbody>
+      <tbody><tr><td>Januari</td><td><input class="num" data-k="m1" inputmode="numeric" autocomplete="off" aria-label="Bruto Januari"></td><td><span id="o-n1"></span></td><td><span id="o-k1"></span></td></tr><tr><td>Februari</td><td><input class="num" data-k="m2" inputmode="numeric" autocomplete="off" aria-label="Bruto Februari"></td><td><span id="o-n2"></span></td><td><span id="o-k2"></span></td></tr><tr><td>Maret</td><td><input class="num" data-k="m3" inputmode="numeric" autocomplete="off" aria-label="Bruto Maret"></td><td><span id="o-n3"></span></td><td><span id="o-k3"></span></td></tr><tr><td>April</td><td><input class="num" data-k="m4" inputmode="numeric" autocomplete="off" aria-label="Bruto April"></td><td><span id="o-n4"></span></td><td><span id="o-k4"></span></td></tr><tr><td>Mei</td><td><input class="num" data-k="m5" inputmode="numeric" autocomplete="off" aria-label="Bruto Mei"></td><td><span id="o-n5"></span></td><td><span id="o-k5"></span></td></tr><tr><td>Juni</td><td><input class="num" data-k="m6" inputmode="numeric" autocomplete="off" aria-label="Bruto Juni"></td><td><span id="o-n6"></span></td><td><span id="o-k6"></span></td></tr><tr><td>Juli</td><td><input class="num" data-k="m7" inputmode="numeric" autocomplete="off" aria-label="Bruto Juli"></td><td><span id="o-n7"></span></td><td><span id="o-k7"></span></td></tr><tr><td>Agustus</td><td><input class="num" data-k="m8" inputmode="numeric" autocomplete="off" aria-label="Bruto Agustus"></td><td><span id="o-n8"></span></td><td><span id="o-k8"></span></td></tr><tr><td>September</td><td><input class="num" data-k="m9" inputmode="numeric" autocomplete="off" aria-label="Bruto September"></td><td><span id="o-n9"></span></td><td><span id="o-k9"></span></td></tr><tr><td>Oktober</td><td><input class="num" data-k="m10" inputmode="numeric" autocomplete="off" aria-label="Bruto Oktober"></td><td><span id="o-n10"></span></td><td><span id="o-k10"></span></td></tr><tr><td>November</td><td><input class="num" data-k="m11" inputmode="numeric" autocomplete="off" aria-label="Bruto November"></td><td><span id="o-n11"></span></td><td><span id="o-k11"></span></td></tr><tr><td>Desember</td><td><input class="num" data-k="m12" inputmode="numeric" autocomplete="off" aria-label="Bruto Desember"></td><td><span id="o-n12"></span></td><td><span id="o-k12"></span></td></tr><tr class="hl"><td>Setahun</td><td><span id="o-tb"></span></td><td><span id="o-tn"></span></td><td></td></tr></tbody>
     </table></div>
     <p class="note" style="margin-top:14px">Biaya praktik tidak perlu dicatat untuk menghitung pajak, karena neto sudah ditetapkan 50% dari bruto. Tetap catat bruto dari semua pasien dan semua RS tempat Anda berpraktik, termasuk yang dibayar tunai. Pantau bruto kumulatif: batas NPPN adalah omzet di bawah Rp4,8 miliar setahun.</p>
     <button type="button" class="cta no-print" id="nppnCetak" style="border:0;cursor:pointer;font-size:1rem">Cetak catatan NPPN (PDF)<svg class="i"><use href="#i-doc"/></svg></button>
@@ -998,6 +1013,44 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
   b.addEventListener("click",function(){go("print-fin")});
   b2.addEventListener("click",function(){go("print-nppn")});
   window.addEventListener("afterprint",function(){root.classList.remove("print-fin","print-nppn")});
+})();
+</script>
+<script>
+(function(){
+  var D={jasa:400e6,sewa:60e6,gaji:48e6,bahan:40e6,listrik:12e6,susut:20e6,lain:10e6,kas:180e6,piutang:20e6,perolehan:140e6,akum:40e6,uusaha:15e6,upajak:10e6,modal:120e6,prive:55e6,
+    m1:30e6,m2:32e6,m3:35e6,m4:33e6,m5:34e6,m6:36e6,m7:31e6,m8:30e6,m9:33e6,m10:35e6,m11:34e6,m12:37e6};
+  var els={};document.querySelectorAll("input.num").forEach(function(e){els[e.dataset.k]=e});
+  if(!els.jasa)return;
+  function fmt(n){n=Math.round(n);var neg=n<0;var t=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");return neg?"-"+t:t}
+  function rp(n){return (n<0?"-":"")+"Rp"+fmt(Math.abs(n))}
+  function val(k){return parseInt((els[k].value||"").replace(/\D/g,""),10)||0}
+  function set(id,n){document.getElementById(id).textContent=fmt(n)}
+  function calc(){
+    var biaya=val("sewa")+val("gaji")+val("bahan")+val("listrik")+val("susut")+val("lain"),jasa=val("jasa"),laba=jasa-biaya;
+    set("o-biaya",biaya);set("o-laba",laba);set("o-laba2",laba);
+    var alat=val("perolehan")-val("akum"),aset=val("kas")+val("piutang")+alat,liab=val("uusaha")+val("upajak"),ek=val("modal")+laba-val("prive");
+    set("o-alat",alat);set("o-aset",aset);set("o-liab",liab);set("o-ek",ek);set("o-le",liab+ek);
+    var w=document.getElementById("o-warn"),sel=aset-(liab+ek);
+    if(sel!==0){w.hidden=false;w.textContent="Neraca belum seimbang. Total aset lebih "+(sel>0?"besar":"kecil")+" "+rp(Math.abs(sel))+" dari liabilitas dan ekuitas. Periksa angka kas, piutang, utang, atau modal."}else{w.hidden=true;w.textContent=""}
+    var tb=0,k=0;
+    for(var i=1;i<=12;i++){var b=val("m"+i);tb+=b;set("o-n"+i,b/2);set("o-k"+i,tb)}
+    set("o-tb",tb);set("o-tn",tb/2);
+    var neto=jasa/2,msg=laba<neto?"Pembukuan menghasilkan laba lebih rendah, jadi lebih menguntungkan.":"Norma menghasilkan neto lebih rendah, jadi lebih menguntungkan.";
+    if(laba===neto)msg="Hasilnya sama.";
+    if(laba<0)msg="Praktik rugi menurut pembukuan, sedangkan norma tetap menghitung neto 50% dari bruto.";
+    document.getElementById("o-call").textContent="Dengan pembukuan, laba praktik "+rp(laba)+". Dengan norma 50%, penghasilan neto "+rp(neto)+" (50% dari "+rp(jasa)+"). "+msg+" Pembukuan lebih menguntungkan jika biaya praktik di atas 50% dari omzet.";
+    if(tb>=4800e6||jasa>=4800e6){w.hidden=false;w.textContent=(w.textContent?w.textContent+" ":"")+"Omzet Rp4,8 miliar atau lebih: norma tidak bisa dipakai, wajib pembukuan."}
+  }
+  function fill(src){Object.keys(els).forEach(function(k){els[k].value=fmt(src?src[k]:0)});calc()}
+  Object.keys(els).forEach(function(k){
+    var e=els[k];
+    e.addEventListener("input",function(){e.value=e.value.replace(/[^\d.]/g,"");calc()});
+    e.addEventListener("blur",function(){e.value=fmt(val(k));calc()});
+    e.addEventListener("focus",function(){e.select()});
+  });
+  document.getElementById("finContoh").addEventListener("click",function(){fill(D)});
+  document.getElementById("finKosong").addEventListener("click",function(){fill(null)});
+  fill(D);
 })();
 </script>
 </body>
