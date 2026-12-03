@@ -485,9 +485,9 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <h2 style="margin-top:72px">Tarif naik per lapisan penghasilan, bukan atas seluruhnya</h2>
     <p class="sub">Tarif Pasal 17 UU PPh dikenakan bertingkat pada penghasilan kena pajak setahun.</p>
     <div class="tiers" role="list">
-      <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(34%,260px);min-width:92px;background:#D6DCEE;color:var(--navy)">5%</div><div class="rng">sampai Rp60 juta</div></div></div>
-      <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(48%,380px);min-width:92px;background:#8A97C7;color:var(--navy)">15%</div><div class="rng">sampai Rp250 juta</div></div></div>
-      <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(62%,500px);min-width:92px;background:#5A679E;color:#fff">25%</div><div class="rng">sampai Rp500 juta</div></div></div>
+      <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(34%,260px);min-width:92px;background:#D6DCEE;color:var(--navy)">5%</div><div class="rng">sampai Rp60.000.000</div></div></div>
+      <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(48%,380px);min-width:92px;background:#8A97C7;color:var(--navy)">15%</div><div class="rng">sampai Rp250.000.000</div></div></div>
+      <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(62%,500px);min-width:92px;background:#5A679E;color:#fff">25%</div><div class="rng">sampai Rp500.000.000</div></div></div>
       <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(76%,620px);min-width:92px;background:#212C5F;color:#fff">30%</div><div class="rng">sampai Rp5 miliar</div></div></div>
       <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(90%,720px);min-width:92px;background:#10173D;color:#fff">35%</div><div class="rng">di atas Rp5 miliar</div></div></div>
     </div>
@@ -517,10 +517,10 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
         <p class="muted">Dasar pemotongan memakai Rp240.000, bukan Rp192.000.</p></div>
       <div class="card"><span class="tag">Contoh 2</span>
         <div class="worked" style="box-shadow:none;background:var(--tint)">
-          <div><span>Pasien membayar</span><b>Rp25 juta</b></div>
-          <div><span>Obat</span><b>Rp5 juta</b></div>
-          <div><span>Jasa dokter</span><b>Rp20 juta</b></div>
-          <div class="tot"><span>Rp20 juta × 50% × 5%</span><b>Rp500.000</b></div>
+          <div><span>Pasien membayar</span><b>Rp25.000.000</b></div>
+          <div><span>Obat</span><b>Rp5.000.000</b></div>
+          <div><span>Jasa dokter</span><b>Rp20.000.000</b></div>
+          <div class="tot"><span>Rp20.000.000 × 50% × 5%</span><b>Rp500.000</b></div>
         </div>
         <p class="muted">Obat tidak ikut dihitung. Bagi hasil RS dengan dokter juga tidak mengurangi dasar.</p></div>
     </div>
@@ -528,9 +528,9 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
 
     <h2 style="margin-top:72px">Contoh setahun: dipotong 5% dari 50% bruto</h2>
     <div class="cols3 stack" style="margin-top:28px">
-      <div class="card"><div class="stat">Rp524 juta</div><p class="muted">jasa dibayar pasien setahun</p></div>
-      <div class="card"><div class="stat">Rp262 juta</div><p class="muted">dasar pemotongan (50%)</p></div>
-      <div class="card navy"><div class="stat">Rp13,1 juta</div><p class="muted">PPh 21 sudah dipotong</p></div>
+      <div class="card"><div class="stat">Rp524.000.000</div><p class="muted">jasa dibayar pasien setahun</p></div>
+      <div class="card"><div class="stat">Rp262.000.000</div><p class="muted">dasar pemotongan (50%)</p></div>
+      <div class="card navy"><div class="stat">Rp13.100.000</div><p class="muted">PPh 21 sudah dipotong</p></div>
     </div>
 
     <h2 style="margin-top:72px">Tiap bulan dipotong, setahun dihitung ulang</h2>
@@ -607,13 +607,13 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <div class="scroll" style="margin-top:16px"><table class="tbl" style="min-width:420px">
       <thead><tr><th>K/I/x</th><th>Rumus</th><th>PTKP</th></tr></thead>
       <tbody>
-        <tr><td>K/I/0</td><td>54 + 4,5 + 54</td><td>Rp112,5 juta</td></tr>
-        <tr><td>K/I/1</td><td>112,5 + 4,5</td><td>Rp117 juta</td></tr>
-        <tr><td>K/I/2</td><td>112,5 + 9</td><td>Rp121,5 juta</td></tr>
-        <tr><td>K/I/3</td><td>112,5 + 13,5</td><td>Rp126 juta</td></tr>
+        <tr><td>K/I/0</td><td>54.000.000 + 4.500.000 + 54.000.000</td><td>Rp112.500.000</td></tr>
+        <tr><td>K/I/1</td><td>112.500.000 + 4.500.000</td><td>Rp117.000.000</td></tr>
+        <tr><td>K/I/2</td><td>112.500.000 + 9.000.000</td><td>Rp121.500.000</td></tr>
+        <tr><td>K/I/3</td><td>112.500.000 + 13.500.000</td><td>Rp126.000.000</td></tr>
       </tbody>
     </table></div>
-    <p class="src">Sumber: panduan DJP "SPT Tahunan PPh OP untuk WP PH atau MT" (contoh: neto 200 juta + 300 juta, K/I/1, PPh gabungan Rp64,75 juta, bagian suami Rp25,9 juta) dan pajak.go.id (artikel Data Unit Keluarga dan Kewajiban Perpajakan Wanita Kawin).</p>
+    <p class="src">Sumber: panduan DJP "SPT Tahunan PPh OP untuk WP PH atau MT" (contoh: neto Rp200.000.000 + Rp300.000.000, K/I/1, PPh gabungan Rp64.750.000, bagian suami Rp25.900.000) dan pajak.go.id (artikel Data Unit Keluarga dan Kewajiban Perpajakan Wanita Kawin).</p>
     <div class="calc" style="margin-top:20px">
       <div class="card">
         <div class="inputs">
