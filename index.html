@@ -573,7 +573,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <div class="calc">
       <div class="card">
         <div class="inputs">
-          <div class="field"><label for="rGaji">Gaji RS A per bulan (juta)</label><input id="rGaji" type="number" min="0" step="1" value="20"></div>
+          <div class="field"><label for="rGaji">Gaji RS A per bulan (juta, bukan rupiah)</label><input id="rGaji" type="number" min="0" step="1" value="20"></div>
           <div class="field"><label for="rB">Jasa RS B per bulan (juta)</label><input id="rB" type="number" min="0" step="1" value="30"></div>
           <div class="field"><label for="rP">Praktik mandiri setahun (juta)</label><input id="rP" type="number" min="0" step="10" value="400"></div>
           <div class="field"><label for="rPtkp">Status PTKP</label>
@@ -900,11 +900,12 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
   var d=rina(20,30,400,63);
   console.assert(Math.round(d.tax)===109300000&&Math.round(d.credA)===19650000&&Math.round(d.credB)===9000000&&Math.round(d.gap)===80650000,"rina self-check failed");
 
+  function nj(el){var v=+el.value||0;return v>=1e5?v/1e6:v}
   function rpx(v){return "Rp"+Math.round(v).toLocaleString("id-ID")}
   function rpj(v){return "Rp"+(v/1e6).toLocaleString("id-ID",{maximumFractionDigits:2})+" juta"}
   var ids=["rGaji","rB","rP","rPtkp"].map(function(i){return document.getElementById(i)});
   function renderRina(){
-    var r=rina(+ids[0].value||0,+ids[1].value||0,+ids[2].value||0,+ids[3].value);
+    var r=rina(nj(ids[0]),nj(ids[1]),nj(ids[2]),+ids[3].value);
     document.getElementById("rNa").textContent=rpj(r.netoA);
     document.getElementById("rNp").textContent=rpj(r.netoP);
     document.getElementById("rPkp").textContent=rpj(r.pkp);
@@ -930,7 +931,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
   console.assert(Math.round(q.tax)===64750000&&Math.round(q.gs)===25900000,"pasutri self-check failed");
   var sIds=["sNs","sNi","sAn","sKs","sKi"].map(function(i){return document.getElementById(i)});
   function renderS(){
-    var r=pasutri(+sIds[0].value||0,+sIds[1].value||0,+sIds[2].value,+sIds[3].value||0,+sIds[4].value||0);
+    var r=pasutri(nj(sIds[0]),nj(sIds[1]),+sIds[2].value,nj(sIds[3]),nj(sIds[4]));
     var g=function(i,v){document.getElementById(i).textContent=v};
     g("sX",sIds[2].value);g("sPt",rpj(r.pt*1e6));g("sG",rpj(r.tax));
     g("sPs",Math.round(r.ps*100));g("sGs",rpj(r.gs));g("sGi",rpj(r.gi));
