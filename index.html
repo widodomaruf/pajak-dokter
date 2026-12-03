@@ -267,26 +267,29 @@ html.js .tier:nth-child(5){transition-delay:.32s}
 .fin-head p{margin:0}
 .fin td:last-child{text-align:right}
 input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid #C7CEE8;width:100%;background:#fff;color:var(--ink)}
+.print-only{display:none}
 @media print{
   @page{size:A4;margin:14mm}
-  html.print-fin body>:not(main),html.print-fin main>:not(#contoh){display:none!important}
-  html.print-fin #contoh{background:#fff!important;padding:0!important;min-height:0!important;display:block!important}
-  html.print-fin .no-print{display:none!important}
-  html.print-fin .rv,html.print-fin .tier{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
-  html.print-fin .fin2{display:block!important}
-  html.print-fin .fin{box-shadow:none!important;border:1px solid #C7CEE8;break-inside:avoid}
-  html.print-fin .fin-nppn{break-before:page}
-  html.print-fin .scroll{box-shadow:none!important;overflow:visible!important}
-  html.print-fin .tbl{min-width:0!important}
-  html.print-fin .fin td{padding:3px 0!important;font-size:.8rem}
-  html.print-fin .fin h3{font-size:1rem;margin:0}
-  html.print-fin .fin table{margin-top:4px}
-  html.print-fin .fin tr.grp td{padding-top:8px!important}
-  html.print-fin .fin{padding:12px 16px!important;margin-bottom:10px}
-  html.print-fin .fin-head{margin-top:0!important}
-  html.print-fin .tbl td,html.print-fin .tbl th{padding:8px 14px!important}
-  html.print-fin .callout{margin-top:12px!important;padding:12px 16px!important}
-  html.print-fin *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html[class*="print-"] body>:not(main),html[class*="print-"] main>:not(#contoh){display:none!important}
+  html[class*="print-"] #contoh{background:#fff!important;padding:0!important;min-height:0!important;display:block!important}
+  html[class*="print-"] .no-print{display:none!important}
+  html[class*="print-"] .rv,html[class*="print-"] .tier{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+  html.print-fin .nppn-block,html.print-nppn .fin-block{display:none!important}
+  html.print-nppn .print-only{display:block!important}
+  html.print-nppn .nppn-block{margin-top:0!important}
+  html[class*="print-"] .fin2{display:block!important}
+  html[class*="print-"] .fin{box-shadow:none!important;border:1px solid #C7CEE8;break-inside:avoid}
+  html[class*="print-"] .scroll{box-shadow:none!important;overflow:visible!important}
+  html[class*="print-"] .tbl{min-width:0!important}
+  html[class*="print-"] .fin td{padding:3px 0!important;font-size:.8rem}
+  html[class*="print-"] .fin h3{font-size:1rem;margin:0}
+  html[class*="print-"] .fin table{margin-top:4px}
+  html[class*="print-"] .fin tr.grp td{padding-top:8px!important}
+  html[class*="print-"] .fin{padding:12px 16px!important;margin-bottom:10px}
+  html[class*="print-"] .fin-head{margin-top:0!important}
+  html[class*="print-"] .tbl td,html[class*="print-"] .tbl th{padding:8px 14px!important}
+  html[class*="print-"] .callout{margin-top:12px!important;padding:12px 16px!important}
+  html[class*="print-"] *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -764,12 +767,13 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
   <div class="wrap">
     <span class="eyebrow no-print"><b>+</b>Lampiran</span>
     <h2 class="no-print">Contoh laporan keuangan praktik dokter</h2>
-    <p class="sub no-print">Ilustrasi praktik mandiri dengan omzet Rp400.000.000 setahun. Formatnya mengikuti SAK EMKM (laba rugi dan posisi keuangan). Angka contoh, bukan data nyata. Isi judul dan nama dokter, lalu cetak sebagai PDF.</p>
+    <p class="sub no-print">Ilustrasi praktik mandiri dengan omzet Rp400.000.000 setahun. Formatnya mengikuti SAK EMKM (laba rugi dan posisi keuangan). Angka contoh, bukan data nyata. Isi judul dan nama dokter, lalu cetak laporan keuangan dan catatan NPPN sebagai PDF terpisah.</p>
     <div class="inputs no-print" style="margin-top:20px">
       <div class="field"><label for="finJudul">Judul laporan</label><input id="finJudul" type="text" value="Neraca dan Laba Rugi" autocomplete="off"></div>
       <div class="field"><label for="finNama">Nama dokter</label><input id="finNama" type="text" placeholder="dr. Nama Lengkap, Sp.xx" autocomplete="name"></div>
     </div>
-    <button type="button" class="cta no-print" id="finCetak" style="border:0;cursor:pointer;font-size:1rem">Cetak atau simpan PDF<svg class="i"><use href="#i-doc"/></svg></button>
+    <button type="button" class="cta no-print" id="finCetak" style="border:0;cursor:pointer;font-size:1rem">Cetak laporan keuangan (PDF)<svg class="i"><use href="#i-doc"/></svg></button>
+    <div class="fin-block">
     <div class="fin-head"><h2 id="finTitle">Neraca dan Laba Rugi</h2><p id="finDoc">Praktik dokter: dr. ____________________</p><p class="note">Periode 1 Januari sampai 31 Desember. Dalam rupiah.</p></div>
     <div class="fin2">
       <div class="fin">
@@ -784,13 +788,19 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
     <div class="callout no-print" style="margin-top:24px"><svg class="i"><use href="#i-bulb"/></svg><p>Dengan pembukuan, laba praktik Rp210.000.000. Dengan norma 50%, penghasilan neto Rp200.000.000 (50% dari Rp400.000.000). Selisihnya kecil di contoh ini. Pembukuan lebih menguntungkan jika biaya praktik di atas 50% dari omzet.</p></div>
     <p class="note" style="margin-top:14px">Laba rugi ini hanya praktik mandiri. Gaji dan jasa dari RS dilaporkan terpisah di SPT Tahunan. Neraca disusun dengan asumsi sederhana: tanpa pinjaman bank dan tanpa persediaan obat besar.</p>
 
-    <h2 class="fin-nppn" style="margin-top:56px">Jika memakai NPPN: catatan bulanan</h2>
-    <p class="sub">Dengan norma, Anda tidak perlu laporan keuangan penuh. Anda tetap mencatat penghasilan bruto praktik tiap bulan dan menyimpan buktinya, seperti kuitansi dan rekening koran. Contoh buku catatan sederhana, dalam rupiah:</p>
+    </div>
+
+    <div class="nppn-block">
+    <h2 class="no-print" style="margin-top:56px">Jika memakai NPPN: catatan bulanan</h2>
+    <div class="fin-head print-only"><h2>Catatan Penghasilan Bruto (NPPN)</h2><p id="nppnDoc">Praktik dokter: dr. ____________________</p><p class="note">Periode 1 Januari sampai 31 Desember. Dalam rupiah.</p></div>
+    <p class="sub no-print">Dengan norma, Anda tidak perlu laporan keuangan penuh. Anda tetap mencatat penghasilan bruto praktik tiap bulan dan menyimpan buktinya, seperti kuitansi dan rekening koran. Contoh buku catatan sederhana, dalam rupiah:</p>
     <div class="scroll"><table class="tbl" style="min-width:480px">
       <thead><tr><th>Bulan</th><th>Penghasilan bruto</th><th>Neto (50%)</th><th>Bruto kumulatif</th></tr></thead>
       <tbody><tr><td>Januari</td><td>30.000.000</td><td>15.000.000</td><td>30.000.000</td></tr><tr><td>Februari</td><td>32.000.000</td><td>16.000.000</td><td>62.000.000</td></tr><tr><td>Maret</td><td>35.000.000</td><td>17.500.000</td><td>97.000.000</td></tr><tr><td>April</td><td>33.000.000</td><td>16.500.000</td><td>130.000.000</td></tr><tr><td>Mei</td><td>34.000.000</td><td>17.000.000</td><td>164.000.000</td></tr><tr><td>Juni</td><td>36.000.000</td><td>18.000.000</td><td>200.000.000</td></tr><tr><td>Juli</td><td>31.000.000</td><td>15.500.000</td><td>231.000.000</td></tr><tr><td>Agustus</td><td>30.000.000</td><td>15.000.000</td><td>261.000.000</td></tr><tr><td>September</td><td>33.000.000</td><td>16.500.000</td><td>294.000.000</td></tr><tr><td>Oktober</td><td>35.000.000</td><td>17.500.000</td><td>329.000.000</td></tr><tr><td>November</td><td>34.000.000</td><td>17.000.000</td><td>363.000.000</td></tr><tr><td>Desember</td><td>37.000.000</td><td>18.500.000</td><td>400.000.000</td></tr><tr class="hl"><td>Setahun</td><td>400.000.000</td><td>200.000.000</td><td></td></tr></tbody>
     </table></div>
     <p class="note" style="margin-top:14px">Biaya praktik tidak perlu dicatat untuk menghitung pajak, karena neto sudah ditetapkan 50% dari bruto. Tetap catat bruto dari semua pasien dan semua RS tempat Anda berpraktik, termasuk yang dibayar tunai. Pantau bruto kumulatif: batas NPPN adalah omzet di bawah Rp4,8 miliar setahun.</p>
+    <button type="button" class="cta no-print" id="nppnCetak" style="border:0;cursor:pointer;font-size:1rem">Cetak catatan NPPN (PDF)<svg class="i"><use href="#i-doc"/></svg></button>
+    </div>
   </div>
 </section>
 </main>
@@ -974,19 +984,20 @@ input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px so
 <script>
 (function(){
   var j=document.getElementById("finJudul"),n=document.getElementById("finNama"),
-      t=document.getElementById("finTitle"),d=document.getElementById("finDoc"),b=document.getElementById("finCetak");
-  if(!j||!n||!t||!d||!b)return;
+      t=document.getElementById("finTitle"),d=document.getElementById("finDoc"),
+      d2=document.getElementById("nppnDoc"),b=document.getElementById("finCetak"),b2=document.getElementById("nppnCetak");
+  if(!j||!n||!t||!d||!d2||!b||!b2)return;
   function sync(){
     t.textContent=j.value.trim()||"Neraca dan Laba Rugi";
-    d.textContent="Praktik dokter: "+(n.value.trim()||"dr. ____________________");
+    var who="Praktik dokter: "+(n.value.trim()||"dr. ____________________");
+    d.textContent=who;d2.textContent=who;
   }
   j.addEventListener("input",sync);n.addEventListener("input",sync);sync();
   var root=document.documentElement;
-  b.addEventListener("click",function(){
-    root.classList.add("print-fin");
-    window.print();
-  });
-  window.addEventListener("afterprint",function(){root.classList.remove("print-fin")});
+  function go(mode){root.classList.add(mode);window.print()}
+  b.addEventListener("click",function(){go("print-fin")});
+  b2.addEventListener("click",function(){go("print-nppn")});
+  window.addEventListener("afterprint",function(){root.classList.remove("print-fin","print-nppn")});
 })();
 </script>
 </body>
