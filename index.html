@@ -388,6 +388,25 @@ details{border-radius:20px}
   html[class*="print-"] #o-warn[hidden]{display:none!important}
   html[class*="print-"] *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Footer dan halaman hukum */
+.site-foot{background:#161E45;color:#C9D1EE;padding:40px 0 44px;font-size:.92rem;line-height:1.6}
+.site-foot .wrap{display:grid;gap:14px}
+.site-foot b{color:#fff}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.site-foot a,.site-foot button.lk{color:#fff;background:none;border:0;padding:6px 0;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.site-foot a:focus-visible,.site-foot button.lk:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:4px}
+.site-foot small{display:block;color:#9AA5D3;font-size:.82rem}
+dialog.legal{border:0;border-radius:24px;padding:0;max-width:min(720px,92vw);width:100%;max-height:86vh;color:var(--navy);box-shadow:0 24px 80px rgba(10,16,48,.35)}
+dialog.legal::backdrop{background:rgba(14,20,56,.55)}
+dialog.legal .in{padding:28px 28px 32px;overflow:auto;max-height:86vh;line-height:1.65;font-size:.98rem}
+dialog.legal h2{font-size:1.5rem;margin:0 0 4px}
+dialog.legal h3{font-size:1.05rem;margin:22px 0 6px}
+dialog.legal p,dialog.legal ul{margin:0 0 10px}
+dialog.legal ul{padding-left:20px}
+dialog.legal .upd{color:#5b6486;font-size:.88rem;margin-bottom:12px}
+dialog.legal .close{position:sticky;top:0;float:right;border:0;background:var(--navy);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+@media print{.site-foot,dialog.legal{display:none!important}}
 </style>
 </head>
 <body>
@@ -921,7 +940,74 @@ details{border-radius:20px}
     </div>
   </div>
 </section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>Pajak Dokter</b>. Pajak itu bisa diprediksi.</p>
+    <nav aria-label="Informasi hukum">
+      <button type="button" class="lk" data-dlg="dSyarat">Syarat dan ketentuan</button>
+      <button type="button" class="lk" data-dlg="dPrivasi">Kebijakan privasi</button>
+      <a href="mailto:hi.widodomaruf@gmail.com?subject=Pajak%20Dokter">Hubungi penulis</a>
+    </nav>
+    <small>&copy; 2026 Muhammad Widodo Ma'ruf. Hak cipta dilindungi. Materi edukasi umum, bukan nasihat pajak resmi dan bukan sikap resmi Direktorat Jenderal Pajak.</small>
+  </div>
+</footer>
 </main>
+<dialog class="legal" id="dSyarat" aria-labelledby="tSyarat"><div class="in">
+<button type="button" class="close" data-close>Tutup</button>
+<h2 id="tSyarat">Syarat dan ketentuan</h2>
+<p class="upd">Berlaku sejak Desember 2026.</p>
+<h3>1. Sifat materi</h3>
+<p>Situs ini berisi bahan edukasi umum tentang hak dan kewajiban pajak dokter. Isinya bukan nasihat pajak, hukum, atau keuangan, dan bukan sikap resmi Direktorat Jenderal Pajak atau instansi mana pun. Penulis menyusunnya sebagai pribadi.</p>
+<h3>2. Kalkulator dan contoh</h3>
+<p>Kalkulator dan contoh memakai angka rekaan dan asumsi yang disederhanakan. Hasilnya berupa perkiraan, bukan perhitungan pajak yang mengikat. Keadaan Anda bisa berbeda, misalnya penghasilan lain, status keluarga, atau perjanjian dengan rumah sakit.</p>
+<h3>3. Aturan bisa berubah</h3>
+<p>Aturan dalam situs ini berlaku per Desember 2026. Peraturan dapat berubah atau ditafsirkan berbeda. Periksa aturan terbaru di pajak.go.id atau tanyakan ke Kantor Pelayanan Pajak sebelum mengambil keputusan.</p>
+<h3>4. Tanpa jaminan</h3>
+<p>Penulis berusaha agar isinya akurat, tetapi tidak menjamin bahwa isinya lengkap, bebas kesalahan, atau cocok untuk keadaan tertentu. Penulis tidak bertanggung jawab atas kerugian yang timbul dari penggunaan isi situs ini. Keputusan pajak tetap menjadi tanggung jawab Anda.</p>
+<h3>5. Hak cipta dan penggunaan</h3>
+<p>Seluruh teks, tata letak, dan ilustrasi di situs ini &copy; 2026 Muhammad Widodo Ma'ruf. Anda boleh membaca, membagikan tautan, dan mencetak materi untuk keperluan pribadi dan edukasi nonkomersial dengan menyebut nama penulis. Menjual, mengubah, atau menerbitkan ulang isi tanpa izin tertulis tidak diperbolehkan. Kutipan singkat dengan menyebut sumber diperbolehkan.</p>
+<h3>6. Tautan luar</h3>
+<p>Situs ini memuat tautan ke situs lain, misalnya Instagram. Penulis tidak mengendalikan isi dan kebijakan situs tersebut.</p>
+<h3>7. Saran dan koreksi</h3>
+<p>Kirim saran atau koreksi ke hi.widodomaruf@gmail.com. Penulis boleh memperbarui isi dan ketentuan ini sewaktu-waktu. Versi yang tampil di situs adalah versi yang berlaku.</p>
+</div></dialog>
+<dialog class="legal" id="dPrivasi" aria-labelledby="tPrivasi"><div class="in">
+<button type="button" class="close" data-close>Tutup</button>
+<h2 id="tPrivasi">Kebijakan privasi</h2>
+<p class="upd">Berlaku sejak Desember 2026.</p>
+<h3>Singkatnya</h3>
+<p>Situs ini tidak meminta akun, tidak memakai formulir pendaftaran, dan tidak mengirim angka yang Anda isi ke server penulis.</p>
+<h3>Angka di kalkulator</h3>
+<p>Semua perhitungan berjalan di peramban Anda. Gaji, jasa, dan angka lain yang Anda ketik tidak dikirim, disimpan di server, atau dibagikan kepada siapa pun.</p>
+<h3>Data yang disimpan di perangkat Anda</h3>
+<ul>
+<li>Pilihan menu samping (diperkecil atau diperlebar).</li>
+<li>Centang daftar langkah di bagian "Langkah".</li>
+</ul>
+<p>Data ini hanya ada di peramban Anda untuk kenyamanan. Anda bisa menghapusnya lewat pengaturan peramban.</p>
+<h3>Yang tidak kami lakukan</h3>
+<ul>
+<li>Tidak memasang pelacak iklan atau analitik pihak ketiga.</li>
+<li>Tidak menjual atau membagikan data pengunjung.</li>
+</ul>
+<h3>Log penyedia hosting</h3>
+<p>Situs ini dihosting di Vercel. Seperti hampir semua penyedia hosting, Vercel dapat mencatat data teknis kunjungan, misalnya alamat IP dan jenis peramban, untuk keamanan dan operasional. Penulis tidak memakai data itu untuk mengenali pengunjung secara pribadi. Lihat kebijakan privasi Vercel untuk rinciannya.</p>
+<h3>Jika Anda menghubungi penulis</h3>
+<p>Jika Anda mengirim email atau pesan Instagram, penulis menerima alamat dan isi pesan Anda, dan hanya memakainya untuk membalas atau memperbaiki materi. Penulis tidak membagikannya kepada pihak lain. Jangan kirim NPWP, NIK, atau dokumen pajak pribadi lewat email atau pesan ini.</p>
+<h3>Tautan luar</h3>
+<p>Situs lain yang Anda buka lewat tautan, seperti Instagram, punya kebijakan privasinya sendiri.</p>
+<h3>Perubahan dan kontak</h3>
+<p>Kebijakan ini dapat diperbarui. Pertanyaan tentang privasi: hi.widodomaruf@gmail.com.</p>
+</div></dialog>
+<script>
+(function(){
+  document.querySelectorAll("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.getAttribute("data-dlg"));if(d&&d.showModal)d.showModal()})});
+  document.querySelectorAll("dialog.legal").forEach(function(d){
+    d.addEventListener("click",function(e){if(e.target===d||e.target.hasAttribute("data-close"))d.close()});
+  });
+})();
+</script>
 
 <script>
 (function(){
