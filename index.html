@@ -283,7 +283,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
 .sb-tog button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin-bottom:8px;background:transparent;border:0;border-radius:10px;color:#C9D1EE;font:600 .85rem var(--display);cursor:pointer}
 .sb-tog button:hover,.sb-tog button:focus-visible{background:rgba(255,255,255,.14);outline:2px solid var(--yellow)}
 .sb-tog .i{flex:none;font-size:22px;stroke-width:2.2;transition:transform .25s}
-.fab,.scrim{display:none}
+.tabbar,.scrim{display:none}
 @media (min-width:821px){
   :root{--sbw:236px}
   html.sb-min{--sbw:72px}
@@ -295,21 +295,23 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
 }
 @media (max-width:820px){
   .sb-tog{display:none}
-  .nav ul#menu{left:0;right:0;bottom:0;max-height:72dvh;padding:16px 12px 88px;border-radius:20px 20px 0 0;box-shadow:0 -12px 32px rgba(16,23,61,.4);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
+  .nav ul#menu{left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));max-height:70dvh;padding:16px 12px 16px;border-radius:20px 20px 0 0;box-shadow:0 -12px 32px rgba(16,23,61,.4);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
   .nav.open ul#menu{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
   .nav ul#menu a{padding:14px 12px;font-size:1.05rem}
-  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;width:56px;height:56px;border:0;border-radius:50%;background:var(--yellow);color:var(--navy);font-size:26px;cursor:pointer;z-index:24;box-shadow:0 8px 20px rgba(16,23,61,.35)}
-  .fab .i{stroke-width:2.4}
-  .fab:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-  .scrim{position:fixed;inset:0;background:rgba(16,23,61,.5);z-index:21}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:24;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#212C5F;border-top:1px solid rgba(255,255,255,.16);box-shadow:0 -6px 18px rgba(16,23,61,.3)}
+  .tabbar a,.tabbar .fab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border:0;color:#fff;font:600 .72rem var(--display);text-decoration:none;cursor:pointer;padding:6px 2px}
+  .tabbar .i{font-size:22px}
+  .tabbar a[aria-current="true"],.tabbar .fab[aria-expanded="true"]{color:var(--yellow)}
+  .tabbar a:focus-visible,.tabbar .fab:focus-visible{outline:2px solid var(--yellow);outline-offset:-4px}
+  .scrim{position:fixed;inset:0 0 calc(60px + env(safe-area-inset-bottom)) 0;background:rgba(16,23,61,.5);z-index:21}
   .nav.open .scrim{display:block}
-  main{padding-bottom:80px}
+  main{padding-bottom:72px}
 }
 @media (prefers-reduced-motion:reduce){.nav ul#menu,main,.sb-tog .i{transition:none!important}}
 @media print{
   @page{size:A4;margin:14mm}
   main{padding-left:0!important;padding-bottom:0!important}
-  .fab,.scrim{display:none!important}
+  .tabbar,.scrim{display:none!important}
   html[class*="print-"] body>:not(main),html[class*="print-"] main>:not(#contoh){display:none!important}
   html[class*="print-"] #contoh{background:#fff!important;padding:0!important;min-height:0!important;display:block!important}
   html[class*="print-"] .no-print{display:none!important}
@@ -382,7 +384,13 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
         <li><a href="#contoh" title="Lampiran"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Lampiran</span></a></li>
       </ul>
     </nav>
-    <button class="fab" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+    <div class="tabbar" role="group" aria-label="Pintasan bagian">
+      <a href="#status"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Status</span></a>
+      <a href="#hitung"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg><span>Potong</span></a>
+      <a href="#kasus"><svg class="i" aria-hidden="true"><use href="#i-stetho"/></svg><span>Kasus</span></a>
+      <a href="#solusi"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><span>Solusi</span></a>
+      <button class="fab" type="button" aria-label="Buka semua menu" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span>Semua</span></button>
+    </div>
     <div class="scrim" hidden></div>
   </div>
 </header>
@@ -979,7 +987,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
 
   // menu: HP = tombol melayang + lembar bawah; komputer = sidebar yang bisa diperkecil
   var navEl=document.querySelector(".nav"),mb=navEl.querySelector(".fab"),scrim=navEl.querySelector(".scrim");
-  function setMenu(o){navEl.classList.toggle("open",o);scrim.hidden=!o;mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Tutup menu":"Buka menu");mb.firstElementChild.innerHTML=o?'<path d="M6 6l12 12"/><path d="M18 6L6 18"/>':'<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>'}
+  function setMenu(o){navEl.classList.toggle("open",o);scrim.hidden=!o;mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Tutup semua menu":"Buka semua menu");mb.firstElementChild.innerHTML=o?'<path d="M6 6l12 12"/><path d="M18 6L6 18"/>':'<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>'}
   mb.addEventListener("click",function(){setMenu(!navEl.classList.contains("open"))});
   scrim.addEventListener("click",function(){setMenu(false)});
   navEl.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
@@ -1017,14 +1025,14 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     revealEls.forEach(function(el){io.observe(el)});
   }
 
-  var links=document.querySelectorAll('.nav nav a[href^="#"]');
-  var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+  var links=document.querySelectorAll('.nav a[href^="#"]');
+  var map={};links.forEach(function(a){var k=a.getAttribute("href").slice(1);(map[k]=map[k]||[]).push(a)});
   if("IntersectionObserver" in window){
     var so=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(!en.isIntersecting)return;
         links.forEach(function(a){a.removeAttribute("aria-current")});
-        var a=map[en.target.id];if(a)a.setAttribute("aria-current","true");
+        (map[en.target.id]||[]).forEach(function(a){a.setAttribute("aria-current","true")});
       });
     },{rootMargin:"-45% 0px -50% 0px"});
     Object.keys(map).forEach(function(id){var t=document.getElementById(id);if(t)so.observe(t)});
