@@ -573,9 +573,9 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <div class="calc">
       <div class="card">
         <div class="inputs">
-          <div class="field"><label for="rGaji">Gaji RS A per bulan (juta, bukan rupiah)</label><input id="rGaji" type="number" min="0" step="1" value="20"></div>
-          <div class="field"><label for="rB">Jasa RS B per bulan (juta)</label><input id="rB" type="number" min="0" step="1" value="30"></div>
-          <div class="field"><label for="rP">Praktik mandiri setahun (juta)</label><input id="rP" type="number" min="0" step="10" value="400"></div>
+          <div class="field"><label for="rGaji">Gaji RS A per bulan (juta, bukan rupiah)</label><input id="rGaji" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="20"></div>
+          <div class="field"><label for="rB">Jasa RS B per bulan (juta)</label><input id="rB" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="30"></div>
+          <div class="field"><label for="rP">Praktik mandiri setahun (juta)</label><input id="rP" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="400"></div>
           <div class="field"><label for="rPtkp">Status PTKP</label>
             <select id="rPtkp"><option value="54">TK/0: Rp54 juta</option><option value="58.5">K/0: Rp58,5 juta</option><option value="63" selected>K/1: Rp63 juta</option><option value="67.5">K/2: Rp67,5 juta</option><option value="72">K/3: Rp72 juta</option></select></div>
         </div>
@@ -617,10 +617,10 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <div class="calc" style="margin-top:20px">
       <div class="card">
         <div class="inputs">
-          <div class="field"><label for="sNs">Penghasilan neto suami setahun (juta)</label><input id="sNs" type="number" min="0" step="10" value="400"></div>
-          <div class="field"><label for="sNi">Penghasilan neto istri setahun (juta)</label><input id="sNi" type="number" min="0" step="10" value="300"></div>
-          <div class="field"><label for="sKs">Sudah dipotong atas suami (juta)</label><input id="sKs" type="number" min="0" step="5" value="50"></div>
-          <div class="field"><label for="sKi">Sudah dipotong atas istri (juta)</label><input id="sKi" type="number" min="0" step="5" value="30"></div>
+          <div class="field"><label for="sNs">Penghasilan neto suami setahun (juta)</label><input id="sNs" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="400"></div>
+          <div class="field"><label for="sNi">Penghasilan neto istri setahun (juta)</label><input id="sNi" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="300"></div>
+          <div class="field"><label for="sKs">Sudah dipotong atas suami (juta)</label><input id="sKs" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="50"></div>
+          <div class="field"><label for="sKi">Sudah dipotong atas istri (juta)</label><input id="sKi" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="30"></div>
           <div class="field"><label for="sAn">Jumlah anak (maks. 3)</label>
             <select id="sAn"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></div>
         </div>
@@ -900,7 +900,9 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
   var d=rina(20,30,400,63);
   console.assert(Math.round(d.tax)===109300000&&Math.round(d.credA)===19650000&&Math.round(d.credB)===9000000&&Math.round(d.gap)===80650000,"rina self-check failed");
 
-  function nj(el){var v=+el.value||0;return v>=1e5?v/1e6:v}
+  function nj(el){var v=parseFloat(el.value.replace(/\./g,"").replace(",","."))||0;return v>=1e5?v/1e6:v}
+  function fmtRibu(el){var t=el.value.replace(/[^0-9,]/g,""),p=t.split(","),i=p[0].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");el.value=p.length>1?i+","+p[1]:i}
+  document.querySelectorAll("input.ribu").forEach(function(el){fmtRibu(el);el.addEventListener("input",function(){fmtRibu(el)})});
   function rpx(v){return "Rp"+Math.round(v).toLocaleString("id-ID")}
   function rpj(v){return "Rp"+(v/1e6).toLocaleString("id-ID",{maximumFractionDigits:2})+" juta"}
   var ids=["rGaji","rB","rP","rPtkp"].map(function(i){return document.getElementById(i)});
