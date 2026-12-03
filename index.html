@@ -538,17 +538,17 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <div class="calc">
       <div class="card">
         <div class="field">
-          <label for="jasa">Jasa dibayar pasien setahun: <span id="jasaOut">Rp524 juta</span></label>
+          <label for="jasa">Jasa dibayar pasien setahun: <span id="jasaOut">Rp524.000.000</span></label>
           <input id="jasa" type="range" min="100" max="3000" step="1" value="524">
         </div>
         <div class="field">
           <label for="ptkp">Status PTKP</label>
           <select id="ptkp">
-            <option value="54">TK/0: Rp54 juta</option>
-            <option value="58.5">K/0: Rp58,5 juta</option>
-            <option value="63">K/1: Rp63 juta</option>
-            <option value="67.5">K/2: Rp67,5 juta</option>
-            <option value="72">K/3: Rp72 juta</option>
+            <option value="54">TK/0: Rp54.000.000</option>
+            <option value="58.5">K/0: Rp58.500.000</option>
+            <option value="63">K/1: Rp63.000.000</option>
+            <option value="67.5">K/2: Rp67.500.000</option>
+            <option value="72">K/3: Rp72.000.000</option>
           </select>
         </div>
         <p class="note">Asumsi: jasa sama besar tiap bulan, dipotong dengan tarif Pasal 17 atas dasar bulanan. Tanpa penghasilan lain dan tanpa kredit pajak lain. Ini perkiraan, bukan perhitungan resmi.</p>
@@ -573,11 +573,11 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <div class="calc">
       <div class="card">
         <div class="inputs">
-          <div class="field"><label for="rGaji">Gaji RS A per bulan (juta, bukan rupiah)</label><input id="rGaji" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="20"></div>
-          <div class="field"><label for="rB">Jasa RS B per bulan (juta)</label><input id="rB" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="30"></div>
-          <div class="field"><label for="rP">Praktik mandiri setahun (juta)</label><input id="rP" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="400"></div>
+          <div class="field"><label for="rGaji">Gaji RS A per bulan (Rp)</label><input id="rGaji" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="20000000"></div>
+          <div class="field"><label for="rB">Jasa RS B per bulan (Rp)</label><input id="rB" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="30000000"></div>
+          <div class="field"><label for="rP">Praktik mandiri setahun (Rp)</label><input id="rP" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="400000000"></div>
           <div class="field"><label for="rPtkp">Status PTKP</label>
-            <select id="rPtkp"><option value="54">TK/0: Rp54 juta</option><option value="58.5">K/0: Rp58,5 juta</option><option value="63" selected>K/1: Rp63 juta</option><option value="67.5">K/2: Rp67,5 juta</option><option value="72">K/3: Rp72 juta</option></select></div>
+            <select id="rPtkp"><option value="54">TK/0: Rp54.000.000</option><option value="58.5">K/0: Rp58.500.000</option><option value="63" selected>K/1: Rp63.000.000</option><option value="67.5">K/2: Rp67.500.000</option><option value="72">K/3: Rp72.000.000</option></select></div>
         </div>
         <p class="note" style="margin-top:16px">Asumsi: memakai norma 50% untuk semua jasa dokter. Gaji RS A dihitung setahun setelah biaya jabatan, tanpa iuran pensiun atau BPJS. RS A memotong total setahun sebesar pajak atas gaji itu saja. Jasa dari RS B dipotong tiap bulan dengan tarif Pasal 17. Praktik mandiri dibayar pasien perorangan, jadi tidak ada yang memotong. Perkiraan, bukan hitungan resmi.</p>
         <p class="note" id="rWarn" style="color:var(--bad);font-weight:700" hidden>Omzet jasa dokter di atas Rp4,8 miliar: norma tidak bisa dipakai, wajib pembukuan.</p>
@@ -617,10 +617,10 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     <div class="calc" style="margin-top:20px">
       <div class="card">
         <div class="inputs">
-          <div class="field"><label for="sNs">Penghasilan neto suami setahun (juta)</label><input id="sNs" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="400"></div>
-          <div class="field"><label for="sNi">Penghasilan neto istri setahun (juta)</label><input id="sNi" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="300"></div>
-          <div class="field"><label for="sKs">Sudah dipotong atas suami (juta)</label><input id="sKs" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="50"></div>
-          <div class="field"><label for="sKi">Sudah dipotong atas istri (juta)</label><input id="sKi" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="30"></div>
+          <div class="field"><label for="sNs">Penghasilan neto suami setahun (Rp)</label><input id="sNs" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="400000000"></div>
+          <div class="field"><label for="sNi">Penghasilan neto istri setahun (Rp)</label><input id="sNi" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="300000000"></div>
+          <div class="field"><label for="sKs">Sudah dipotong atas suami (Rp)</label><input id="sKs" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="50000000"></div>
+          <div class="field"><label for="sKi">Sudah dipotong atas istri (Rp)</label><input id="sKi" class="ribu" type="text" inputmode="decimal" autocomplete="off" value="30000000"></div>
           <div class="field"><label for="sAn">Jumlah anak (maks. 3)</label>
             <select id="sAn"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></div>
         </div>
@@ -854,13 +854,12 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
   console.assert(Math.round(t.tax)===25200000&&Math.round(t.cut)===13100000,"calculator self-check failed");
 
   function rp(v){
-    var juta=v/1e6;
-    return "Rp"+juta.toLocaleString("id-ID",{maximumFractionDigits:1})+" juta";
+    return "Rp"+Math.round(v).toLocaleString("id-ID");
   }
   var jasa=document.getElementById("jasa"),ptkp=document.getElementById("ptkp");
   function render(){
     var r=calc(+jasa.value,+ptkp.value);
-    document.getElementById("jasaOut").textContent="Rp"+(+jasa.value).toLocaleString("id-ID")+" juta";
+    document.getElementById("jasaOut").textContent="Rp"+(+jasa.value*1e6).toLocaleString("id-ID");
     document.getElementById("oDpp").textContent=rp(r.dpp);
     document.getElementById("oCut").textContent=rp(r.cut);
     document.getElementById("oPkp").textContent=rp(r.pkp);
@@ -900,11 +899,11 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
   var d=rina(20,30,400,63);
   console.assert(Math.round(d.tax)===109300000&&Math.round(d.credA)===19650000&&Math.round(d.credB)===9000000&&Math.round(d.gap)===80650000,"rina self-check failed");
 
-  function nj(el){var v=parseFloat(el.value.replace(/\./g,"").replace(",","."))||0;return v>=1e5?v/1e6:v}
+  function nj(el){return (parseFloat(el.value.replace(/\./g,"").replace(",","."))||0)/1e6}
   function fmtRibu(el){var t=el.value.replace(/[^0-9,]/g,""),p=t.split(","),i=p[0].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");el.value=p.length>1?i+","+p[1]:i}
   document.querySelectorAll("input.ribu").forEach(function(el){fmtRibu(el);el.addEventListener("input",function(){fmtRibu(el)})});
   function rpx(v){return "Rp"+Math.round(v).toLocaleString("id-ID")}
-  function rpj(v){return "Rp"+(v/1e6).toLocaleString("id-ID",{maximumFractionDigits:2})+" juta"}
+  function rpj(v){return "Rp"+Math.round(v).toLocaleString("id-ID")}
   var ids=["rGaji","rB","rP","rPtkp"].map(function(i){return document.getElementById(i)});
   function renderRina(){
     var r=rina(nj(ids[0]),nj(ids[1]),nj(ids[2]),+ids[3].value);
