@@ -479,7 +479,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
         <tr><td>E</td><td>Dokter yang menyewa ruangan di RS untuk praktik</td><td>Tidak ada</td><td>Skema bukan pegawai</td></tr>
       </tbody>
     </table></div>
-    <p class="src">Pengelompokan dari materi DJP "Aspek Perpajakan RS dan Dokter". Satu dokter bisa berstatus pegawai di satu tempat dan bukan pegawai di tempat lain.</p>
+    <p class="src">Dasar: PER-16/PJ/2016 Pasal 3 huruf c angka 1 (dokter sebagai tenaga ahli penerima penghasilan bukan pegawai) dan PMK 168/2023 Pasal 3. Pegawai tetap, pegawai tidak tetap, dan bukan pegawai dibedakan menurut hubungan kerja (PER-16/PJ/2016 Pasal 1 angka 9 sampai 12). Pengelompokan A sampai E adalah penyederhanaan dari ketentuan itu. Satu dokter bisa berstatus pegawai di satu tempat dan bukan pegawai di tempat lain.</p>
 
     <h3 style="margin-top:48px">Apa yang perlu Anda lakukan, per profil</h3>
     <div class="tabs" role="tablist" aria-label="Profil dokter">
@@ -527,7 +527,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
     </div>
 
     <h2 style="margin-top:72px">Tarif naik per lapisan penghasilan, bukan atas seluruhnya</h2>
-    <p class="sub">Tarif Pasal 17 UU PPh dikenakan bertingkat pada penghasilan kena pajak setahun.</p>
+    <p class="sub">Tarif Pasal 17 ayat (1) huruf a UU PPh, sebagaimana diubah UU 7/2021, dikenakan bertingkat pada penghasilan kena pajak setahun.</p>
     <div class="tiers" role="list">
       <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(34%,260px);min-width:92px;background:#D6DCEE;color:var(--navy)">5%</div><div class="rng">sampai Rp60.000.000</div></div></div>
       <div class="tier" role="listitem"><div class="row" style="grid-column:1 / -1"><div class="bar" style="width:min(48%,380px);min-width:92px;background:#8A97C7;color:var(--navy)">15%</div><div class="rng">sampai Rp250.000.000</div></div></div>
@@ -548,7 +548,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
       <div class="card navy"><div class="ico"><svg class="i"><use href="#i-stetho"/></svg></div><h3>Bukan pegawai</h3><p>Tarif Pasal 17 × 50% dari bruto jasa yang dibayar pasien.</p></div>
     </div>
 
-    <div class="formula" style="margin-top:36px">PPh 21 bukan pegawai = <em>tarif Pasal 17</em> × 50% × bruto bulan itu<small>Dihitung per bulan dan tidak diakumulasi dengan bulan sebelumnya. Tanpa NPWP, tarifnya dikali 120%.</small></div>
+    <div class="formula" style="margin-top:36px">PPh 21 bukan pegawai = <em>tarif Pasal 17</em> × 50% × bruto bulan itu<small>Dihitung per bulan dan tidak diakumulasi dengan bulan sebelumnya. Tanpa NPWP, tarifnya dikali 120% (Pasal 21 ayat (5a) UU PPh). Dasar: PMK 168/2023 Pasal 12 ayat (3) dan Pasal 16 ayat (3).</small></div>
     <h3 style="margin-top:40px">Dasar pemotongan: yang dibayar pasien, bukan yang Anda terima</h3>
     <div class="cols2 stack" style="margin-top:20px">
       <div class="card"><span class="tag">Contoh 1</span>
@@ -568,7 +568,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
         </div>
         <p class="muted">Obat tidak ikut dihitung. Bagi hasil RS dengan dokter juga tidak mengurangi dasar.</p></div>
     </div>
-    <p class="src">Sumber: materi DJP "Aspek Perpajakan RS dan Dokter" dan Lampiran PMK 168/2023 (jasa dokter dibayar pasien melalui RS atau klinik, sebelum bagi hasil).</p>
+    <p class="src">Dasar: Lampiran PMK 168/2023 dan PER-16/PJ/2016 Pasal 10 ayat (6). Bruto adalah jasa dokter yang dibayar pasien melalui RS atau klinik, sebelum dipotong biaya atau bagi hasil. Tarif efektif bulanan untuk pegawai tetap: PMK 168/2023 Pasal 13 dan PP 58/2023.</p>
 
     <h2 style="margin-top:72px">Contoh setahun: dipotong 5% dari 50% bruto</h2>
     <div class="cols3 stack" style="margin-top:28px">
@@ -595,7 +595,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
             <option value="72">K/3: Rp72.000.000</option>
           </select>
         </div>
-        <p class="note">Asumsi: jasa sama besar tiap bulan, dipotong dengan tarif Pasal 17 atas dasar bulanan. Tanpa penghasilan lain dan tanpa kredit pajak lain. Ini perkiraan, bukan perhitungan resmi.</p>
+        <p class="note">Asumsi: jasa sama besar tiap bulan, dipotong dengan tarif Pasal 17 atas dasar bulanan. Tanpa penghasilan lain dan tanpa kredit pajak lain. Ini perkiraan, bukan perhitungan resmi. Dasar: PMK 168/2023 (potongan bulanan), Pasal 17 UU PPh (tarif), PMK 101/PMK.010/2016 (PTKP).</p>
       </div>
       <div class="card navy out" aria-live="polite">
         <div class="line"><span>Dasar pemotongan (50%)</span><span id="oDpp"></span></div>
@@ -624,6 +624,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
             <select id="rPtkp"><option value="54">TK/0: Rp54.000.000</option><option value="58.5">K/0: Rp58.500.000</option><option value="63" selected>K/1: Rp63.000.000</option><option value="67.5">K/2: Rp67.500.000</option><option value="72">K/3: Rp72.000.000</option></select></div>
         </div>
         <p class="note" style="margin-top:16px">Asumsi: memakai norma 50% untuk semua jasa dokter. Gaji RS A dihitung setahun setelah biaya jabatan, tanpa iuran pensiun atau BPJS. RS A memotong total setahun sebesar pajak atas gaji itu saja. Jasa dari RS B dipotong tiap bulan dengan tarif Pasal 17. Praktik mandiri dibayar pasien perorangan, jadi tidak ada yang memotong. Perkiraan, bukan hitungan resmi.</p>
+        <p class="note" style="margin-top:8px">Dasar: biaya jabatan 5% maksimal Rp6.000.000 setahun (Pasal 21 ayat (3) UU PPh dan PMK 250/PMK.03/2008); norma 50% dan batas Rp4,8 miliar (Pasal 14 UU PPh dan PER-17/PJ/2015); PTKP (PMK 101/PMK.010/2016); kekurangan dibayar sebagai PPh Pasal 29; cicilan memakai PPh Pasal 25 (Pasal 25 UU PPh).</p>
         <p class="note" id="rWarn" style="color:var(--bad);font-weight:700" hidden>Omzet jasa dokter di atas Rp4,8 miliar: norma tidak bisa dipakai, wajib pembukuan.</p>
       </div>
       <div class="card navy out" aria-live="polite">
@@ -657,7 +658,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
         <tr><td>K/I/3</td><td>112.500.000 + 13.500.000</td><td>Rp126.000.000</td></tr>
       </tbody>
     </table></div>
-    <p class="src">Sumber: panduan DJP "SPT Tahunan PPh OP untuk WP PH atau MT" (contoh: neto Rp200.000.000 + Rp300.000.000, K/I/1, PPh gabungan Rp64.750.000, bagian suami Rp25.900.000) dan pajak.go.id (artikel Data Unit Keluarga dan Kewajiban Perpajakan Wanita Kawin).</p>
+    <p class="src">Dasar: Pasal 8 ayat (1) sampai (4) UU PPh jo. UU 7/2021 (keluarga satu kesatuan; PH, MT, dan HB menjalankan kewajiban sendiri; penghasilan anak yang belum dewasa digabung), PTKP menurut PMK 101/PMK.010/2016 (tambahan Rp54.000.000 untuk istri yang penghasilannya digabung, Rp4.500.000 untuk status kawin dan tiap tanggungan, maksimal tiga), dan PER-7/PJ/2025 tentang data unit keluarga. Uji hitung: neto Rp200.000.000 + Rp300.000.000, K/I/1, PPh gabungan Rp64.750.000, bagian suami Rp25.900.000.</p>
     <div class="calc" style="margin-top:20px">
       <div class="card">
         <div class="inputs">
@@ -680,7 +681,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
       </div>
     </div>
     <div class="callout"><svg class="i"><use href="#i-bulb"/></svg><p>Total pajak keluarga sama, digabung atau PH/MT. Yang berubah adalah SPT siapa yang melaporkan dan siapa yang melunasi kekurangannya. Jika istri dokter yang juga praktik mandiri, penghasilannya tetap masuk hitungan gabungan.</p></div>
-    <div class="callout"><svg class="i"><use href="#i-check"/></svg><p><b>Pengecualian:</b> istri yang bekerja hanya pada satu pemberi kerja, sudah dipotong PPh 21, dan tidak punya usaha atau pekerjaan bebas, penghasilannya dianggap final bila NPWP digabung. Penghasilan itu tidak ditambahkan ke penghasilan suami. Ini tidak berlaku bagi istri dokter yang juga praktik, dan perlu dicek ke KPP untuk kasus Anda. Sumber: panduan DJP "Pelaporan Penghasilan Istri Satu Pemberi Kerja".</p></div>
+    <div class="callout"><svg class="i"><use href="#i-check"/></svg><p><b>Pengecualian:</b> istri yang bekerja hanya pada satu pemberi kerja, sudah dipotong PPh 21, dan tidak punya usaha atau pekerjaan bebas, penghasilannya dianggap final bila NPWP digabung. Penghasilan itu tidak ditambahkan ke penghasilan suami. Ini tidak berlaku bagi istri dokter yang juga praktik, dan perlu dicek ke KPP untuk kasus Anda. Dasar: Pasal 8 ayat (1) UU PPh jo. UU 7/2021.</p></div>
 
     <h3 style="margin-top:48px">Cara membaca hasilnya di SPT Tahunan</h3>
     <div class="steps">
@@ -723,7 +724,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
         </ul>
       </div>
     </div>
-    <p class="src">Sumber: pajak.go.id (artikel Mengenal Angsuran PPh Pasal 25 Bulanan dan Penghitungan Angsuran PPh Pasal 25 Orang Pribadi) dan DDTC (contoh soal PPh Pasal 25).</p>
+    <p class="src">Dasar: Pasal 25 ayat (1) UU PPh jo. UU 7/2021 (angsuran bulanan = pajak terutang SPT Tahunan tahun lalu dikurangi kredit pajak, dibagi 12), KEP-537/PJ/2000 (angsuran dalam hal tertentu), dan PMK 242/PMK.03/2014 (tata cara pembayaran dan penyetoran pajak).</p>
 
     <h2 style="margin-top:72px">Norma atau pembukuan, pilih satu cara hitung</h2>
     <div class="cols2 stack" style="margin-top:28px">
@@ -742,7 +743,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
       </tbody>
     </table></div>
     <div class="callout"><svg class="i"><use href="#i-bulb"/></svg><p>Kesalahan yang sering terjadi: angka di bukti potong langsung dikali norma. Bruto yang benar adalah jasa dokter yang dibayar pasien sebelum bagi hasil. Minta rinciannya ke RS atau klinik.</p></div>
-    <p class="src">Sumber: PER-17/PJ/2015 dan daftar norma KLU 86201, 86202, 86203 (Ortax), serta artikel pajak.go.id "Dok, Sudah Benarkah Cara Menghitung Pajak Penghasilan Anda?".</p>
+    <p class="src">Dasar: Pasal 14 UU PPh (norma, batas peredaran bruto Rp4,8 miliar, pemberitahuan dalam tiga bulan pertama tahun pajak; yang tidak memberitahu dianggap memilih pembukuan) dan PER-17/PJ/2015 Pasal 1, 2, dan Lampiran I (norma 50% untuk dokter, KLU 86201, 86202, 86203).</p>
 
     <h2 style="margin-top:72px">Pakai norma? Beritahu DJP setiap tahun</h2>
     <div class="steps">
@@ -862,7 +863,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
       <thead><tr><th>Bulan</th><th>Penghasilan bruto</th><th>Neto (50%)</th><th>Bruto kumulatif</th></tr></thead>
       <tbody><tr><td>Januari</td><td><input class="num" data-k="m1" inputmode="numeric" autocomplete="off" aria-label="Bruto Januari"></td><td><span id="o-n1"></span></td><td><span id="o-k1"></span></td></tr><tr><td>Februari</td><td><input class="num" data-k="m2" inputmode="numeric" autocomplete="off" aria-label="Bruto Februari"></td><td><span id="o-n2"></span></td><td><span id="o-k2"></span></td></tr><tr><td>Maret</td><td><input class="num" data-k="m3" inputmode="numeric" autocomplete="off" aria-label="Bruto Maret"></td><td><span id="o-n3"></span></td><td><span id="o-k3"></span></td></tr><tr><td>April</td><td><input class="num" data-k="m4" inputmode="numeric" autocomplete="off" aria-label="Bruto April"></td><td><span id="o-n4"></span></td><td><span id="o-k4"></span></td></tr><tr><td>Mei</td><td><input class="num" data-k="m5" inputmode="numeric" autocomplete="off" aria-label="Bruto Mei"></td><td><span id="o-n5"></span></td><td><span id="o-k5"></span></td></tr><tr><td>Juni</td><td><input class="num" data-k="m6" inputmode="numeric" autocomplete="off" aria-label="Bruto Juni"></td><td><span id="o-n6"></span></td><td><span id="o-k6"></span></td></tr><tr><td>Juli</td><td><input class="num" data-k="m7" inputmode="numeric" autocomplete="off" aria-label="Bruto Juli"></td><td><span id="o-n7"></span></td><td><span id="o-k7"></span></td></tr><tr><td>Agustus</td><td><input class="num" data-k="m8" inputmode="numeric" autocomplete="off" aria-label="Bruto Agustus"></td><td><span id="o-n8"></span></td><td><span id="o-k8"></span></td></tr><tr><td>September</td><td><input class="num" data-k="m9" inputmode="numeric" autocomplete="off" aria-label="Bruto September"></td><td><span id="o-n9"></span></td><td><span id="o-k9"></span></td></tr><tr><td>Oktober</td><td><input class="num" data-k="m10" inputmode="numeric" autocomplete="off" aria-label="Bruto Oktober"></td><td><span id="o-n10"></span></td><td><span id="o-k10"></span></td></tr><tr><td>November</td><td><input class="num" data-k="m11" inputmode="numeric" autocomplete="off" aria-label="Bruto November"></td><td><span id="o-n11"></span></td><td><span id="o-k11"></span></td></tr><tr><td>Desember</td><td><input class="num" data-k="m12" inputmode="numeric" autocomplete="off" aria-label="Bruto Desember"></td><td><span id="o-n12"></span></td><td><span id="o-k12"></span></td></tr><tr class="hl"><td>Setahun</td><td><span id="o-tb"></span></td><td><span id="o-tn"></span></td><td></td></tr></tbody>
     </table></div>
-    <p class="note" style="margin-top:14px">Biaya praktik tidak perlu dicatat untuk menghitung pajak, karena neto sudah ditetapkan 50% dari bruto. Tetap catat bruto dari semua pasien dan semua RS tempat Anda berpraktik, termasuk yang dibayar tunai. Pantau bruto kumulatif: batas NPPN adalah omzet di bawah Rp4,8 miliar setahun.</p>
+    <p class="note" style="margin-top:14px">Pencatatan wajib bagi pengguna norma (Pasal 28 UU KUP). Biaya praktik tidak perlu dicatat untuk menghitung pajak, karena neto sudah ditetapkan 50% dari bruto. Tetap catat bruto dari semua pasien dan semua RS tempat Anda berpraktik, termasuk yang dibayar tunai. Pantau bruto kumulatif: batas NPPN adalah omzet di bawah Rp4,8 miliar setahun.</p>
     <button type="button" class="cta no-print" id="nppnCetak" style="border:0;cursor:pointer;font-size:1rem">Cetak catatan NPPN (PDF)<svg class="i"><use href="#i-doc"/></svg></button>
     </div>
   </div>
@@ -966,7 +967,7 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
   renderRina();
 
 
-  // suami-istri: PTKP K/I/x, pajak gabungan dibagi proporsional neto (panduan DJP PH/MT)
+  // suami-istri: PTKP K/I/x, pajak gabungan dibagi proporsional neto (Pasal 8 UU PPh)
   function pasutri(ns,ni,x,ks,ki){
     var pt=112.5+4.5*x,tot=(ns+ni)*1e6,tax=pph(Math.max(0,tot-pt*1e6));
     var ps=tot>0?ns*1e6/tot:0,gs=tax*ps,gi=tax-gs;
