@@ -222,11 +222,9 @@ input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:2px 
   .formula{padding:16px 18px}
 }
 
-/* scroll snap: proximity, not mandatory, so long sections stay scrollable */
+/* no scroll snap: native smooth scroll; reveals are time-based, not tied to wheel steps */
 section{scroll-margin-top:56px}
 @media (min-width:1024px){
-  html{scroll-snap-type:y proximity}
-  section,.hero{scroll-snap-align:start}
   section{padding:clamp(40px,7vh,88px) 0}
   .hero .wrap{padding-top:clamp(32px,6vh,64px);padding-bottom:clamp(32px,6vh,64px)}
   h2{font-size:clamp(1.5rem,min(3.4vw,4.6vh),2.4rem)}
@@ -247,18 +245,13 @@ html.js .rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s cub
 html.js .rv.in{opacity:1;transform:none}
 .hero svg{will-change:transform}
 @media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    html.js .rv{opacity:1;transform:none;transition:none;animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-    html.js .tier{animation:tierIn linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-    html.js .tier:nth-child(2){animation-range:entry 8% entry 68%}
-    html.js .tier:nth-child(3){animation-range:entry 16% entry 76%}
-    html.js .tier:nth-child(4){animation-range:entry 24% entry 84%}
-    html.js .tier:nth-child(5){animation-range:entry 32% entry 92%}
-  }
-}
-@keyframes rvIn{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
-@keyframes tierIn{from{opacity:0;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
+html.js .tier{opacity:0;transform:translate3d(-28px,0,0);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .tier.in{opacity:1;transform:none}
+html.js .tier:nth-child(2){transition-delay:.08s}
+html.js .tier:nth-child(3){transition-delay:.16s}
+html.js .tier:nth-child(4){transition-delay:.24s}
+html.js .tier:nth-child(5){transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){html.js .tier{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -873,10 +866,9 @@ html.js .rv.in{opacity:1;transform:none}
   window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
   onScroll();
 
-  var revealEls=document.querySelectorAll("section .wrap > h2, section .wrap > .eyebrow, section .card, section .callout, section .scroll, section .formula, section .step");
-  revealEls.forEach(function(el){el.classList.add("rv")});
-  var svTl=window.CSS&&CSS.supports&&CSS.supports("animation-timeline","view()");
-  if(reduce||svTl||!("IntersectionObserver" in window)){revealEls.forEach(function(el){el.classList.add("in")})}
+  var revealEls=document.querySelectorAll("section .wrap > h2, section .wrap > .eyebrow, section .card, section .callout, section .scroll, section .formula, section .step, section .tier");
+  revealEls.forEach(function(el){if(!el.classList.contains("tier"))el.classList.add("rv")});
+    if(reduce||!("IntersectionObserver" in window)){revealEls.forEach(function(el){el.classList.add("in")})}
   else{
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
