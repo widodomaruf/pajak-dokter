@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pajak itu bisa diprediksi | Pajak Dokter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: one long scroll, one section per slide idea. Navy dominates, yellow marks the key figure. */
 :root{
@@ -20,8 +17,8 @@
   --white:#FFFFFF;
   --good:#1F8A5B;
   --bad:#C0392B;
-  --display:'Montserrat','Segoe UI',system-ui,sans-serif;
-  --body:'Open Sans','Segoe UI',system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -308,6 +305,62 @@ input.num:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
   main{padding-bottom:72px}
 }
 @media (prefers-reduced-motion:reduce){.nav ul#menu,main,.sb-tog .i{transition:none!important}}
+
+/* tampilan gaya Apple (Liquid Glass): kaca buram, sudut besar, huruf sistem, kapsul */
+:root{--glass:rgba(33,44,95,.8);--glass-line:rgba(255,255,255,.22);--hair:rgba(33,44,95,.08);--gray:#F5F5F7;--radius:24px}
+body{-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.55;letter-spacing:-.011em}
+h1,h2,h3{letter-spacing:-.025em;font-weight:700}
+h1{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+h2{font-weight:700;letter-spacing:-.03em}
+section.alt{background:var(--gray)}
+.card{border-radius:var(--radius);box-shadow:0 0 0 1px var(--hair),0 10px 30px rgba(33,44,95,.06)}
+section.alt .card{box-shadow:0 0 0 1px var(--hair),0 10px 30px rgba(33,44,95,.05)}
+.ico{border-radius:18px}
+.tag{border-radius:99px;padding:4px 12px}
+.eyebrow{letter-spacing:.08em}
+.cta,.ask{border-radius:99px;padding:14px 26px;font-weight:700;transition:transform .2s cubic-bezier(.2,.7,.2,1),filter .2s}
+.cta:active{transform:scale(.97)}
+.pill{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.14)}
+.hero{border-radius:0 0 40px 40px;background:radial-gradient(120% 90% at 80% 0%,#3A4A97 0%,var(--navy) 55%)}
+.callout{border-radius:22px;background:#FFF4CC}
+.callout svg{background:rgba(255,255,255,.7);border-radius:12px;padding:6px;font-size:34px;flex:none}
+.step,.myth,.month,.legend span{border-radius:20px;box-shadow:0 0 0 1px var(--hair)}
+.scroll{border-radius:20px;box-shadow:0 0 0 1px var(--hair),0 10px 30px rgba(33,44,95,.05)}
+.tbl th{background:#2A3570;font-weight:600}
+input[type=number],input.ribu,select{border:0;background:#F2F2F7;border-radius:14px;padding:13px 16px;box-shadow:inset 0 0 0 1px rgba(33,44,95,.1)}
+section.alt input.ribu,section.alt select{background:#fff}
+input.num{border-radius:10px}
+.formula{border-radius:22px}
+.tier .bar{border-radius:99px}
+.todo label{border-radius:20px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+details{border-radius:20px}
+.closing{border-radius:40px 40px 0 0}
+.saran a{border-radius:99px;border-width:1.5px}
+/* kaca: bilah atas, sidebar, bilah bawah HP */
+.nav{background:transparent;border-bottom:.5px solid var(--glass-line)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(33,44,95,.82);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.nav.scrolled{box-shadow:0 8px 28px rgba(16,23,61,.22)}
+.progress{height:2px}
+.nav ul#menu,.tabbar{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 .5px var(--glass-line),0 18px 40px rgba(16,23,61,.28)}
+.nav ul#menu a{border-radius:14px;transition:background .2s}
+.nav ul#menu a[aria-current="true"]{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.nav ul#menu a[aria-current="true"] .i{color:var(--yellow)}
+@media (min-width:821px){
+  .nav ul#menu{top:68px;left:12px;bottom:12px;width:calc(var(--sbw) - 12px);border-radius:28px;padding:14px 8px}
+}
+@media (max-width:820px){
+  .nav ul#menu{left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));border-radius:28px;padding:14px 10px;max-height:66dvh}
+  .tabbar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:66px;padding-bottom:0;border-radius:33px;border:0;padding:6px}
+  .tabbar a,.tabbar .fab{border-radius:27px;transition:background .2s}
+  .tabbar a[aria-current="true"],.tabbar .fab[aria-expanded="true"]{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .scrim{inset:0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  main{padding-bottom:96px}
+}
+@media (prefers-reduced-transparency:reduce){
+  .nav::before,.nav ul#menu,.tabbar,.pill,.todo label{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav::before,.nav ul#menu,.tabbar{background:#212C5F}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav::before,.nav ul#menu,.tabbar{background:#212C5F}}
 @media print{
   @page{size:A4;margin:14mm}
   main{padding-left:0!important;padding-bottom:0!important}
